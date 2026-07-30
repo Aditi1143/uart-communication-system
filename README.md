@@ -1,34 +1,43 @@
-# UART Communication System (Verilog)
+# UART (Universal Asynchronous Receiver Transmitter)
 
-A UART (Universal Asynchronous Receiver Transmitter) communication system built from scratch in Verilog HDL as part of my RTL design learning journey.
-
-## Features
+A Verilog implementation of a UART communication system consisting of:
 
 - Baud Rate Generator
 - UART Transmitter
-- Testbench for Verification
-- Waveform Analysis using EPWave
+- UART Receiver
 
+## Features
 
-## Progress
+- Configurable baud tick generator
+- 8-bit data transmission
+- Start bit detection
+- Stop bit verification
+- LSB-first transmission
+- FSM-based transmitter and receiver
+- Separate testbenches for each module
 
--  Baud Rate Generator
--  UART Transmitter
--  UART Transmitter Testbench
--  UART Receiver (In Progress)
--  UART Loopback Communication
--  Top Module
+## Modules
 
-## Tools Used
+### Baud Generator
+Generates baud ticks used for UART transmission and reception.
 
-- Verilog HDL
-- EDA Playground
-- EPWave
+### UART Transmitter
+- Waits for transmit enable
+- Sends start bit
+- Sends 8-bit data (LSB first)
+- Sends stop bit
 
-## Verification
+### UART Receiver
+- Detects start bit
+- Samples incoming bits on baud tick
+- Stores received byte
+- Checks stop bit
+- Raises `data_valid` after successful reception
 
-The UART transmitter was verified by transmitting the byte `8'h41` and observing the correct serial output waveform.
+## Simulation
+
+Verified using EDA Playground.
 
 ## Author
 
-**Aditi Hallikeri**
+Aditi Hallikeri
